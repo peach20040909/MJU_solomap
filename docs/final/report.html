@@ -215,7 +215,17 @@
 <!-- 5. 화면과 동작 흐름도 -->
 <section class="section">
 <h2>5. 화면과 동작 흐름도</h2>
-<h3>화면별 캡처</h3>
+<h3>필수 화면(웹페이지) 대응</h3>
+<p class="muted">혼밥지도는 <code>public/index.html</code> 하나에서 주소(<code>?q=</code>, <code>?place=</code>, <code>?my=1</code>)에 따라 화면을 바꾸는 방식이라, 각 필수 화면이 아래 화면과 함수에 대응합니다. 모든 화면은 <code>express.static</code>으로 API와 같은 서버(같은 출처)에서 제공되고, 화면별 요청은 <code>fetch</code>로 보냅니다.</p>
+<table>
+  <tr><th style="width:12%">필수 화면</th><th style="width:22%">혼밥지도 화면 (주소)</th><th style="width:30%">파일 · 함수</th><th>확인할 요소</th></tr>
+  <tr><td>로그인</td><td>로그인 · 회원가입 창</td><td><code>account.js</code> <code>openAuth()</code>, <code>authForm</code> submit</td><td>로그인 성공 시 닉네임 메뉴로 바뀜, 실패(401) 메시지 표시</td></tr>
+  <tr><td>목록</td><td>검색 결과 (<code>?q=검색어</code>)</td><td><code>main.js</code> <code>loadPlaces()</code>, <code>renderFilteredPlaces()</code></td><td>목록 출력, 레벨 필터·정렬·검색, 지도로 보기</td></tr>
+  <tr><td>상세</td><td>식당 상세 (<code>?place=식당ID</code>)</td><td><code>account.js</code> <code>openPlaceDetail()</code>, <code>renderPlaceDetail()</code>, <code>renderReviewList()</code></td><td>상세 출력, 본인 리뷰에만 수정·삭제 버튼 표시</td></tr>
+  <tr><td>등록(수정)</td><td>리뷰 쓰기 · 수정 창</td><td><code>account.js</code> <code>openServerReview()</code>, <code>fillReviewEditor()</code></td><td>POST·PATCH 요청, 400은 메시지, 401은 로그인 창으로</td></tr>
+  <tr><td>(고유)</td><td>나의 혼밥 기록 (<code>?my=1</code>)</td><td><code>account.js</code> <code>openMyPage()</code></td><td>레벨·정복 식당·다음 도전 추천 표시</td></tr>
+</table>
+<h3 class="section">화면별 캡처</h3>
 <div class="grid3">
   <figure><img src="shots/01-home.png"><figcaption>① 메인 — 검색, 내 혼밥 레벨 카드, 추천 메뉴</figcaption></figure>
   <figure><img src="shots/02-results.png"><figcaption>② 검색 결과(목록) — 난이도 배지·점수, 정렬, 레벨 필터</figcaption></figure>

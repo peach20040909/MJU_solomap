@@ -340,7 +340,8 @@ async function loadPlaces(keyword) {
     if (seq !== searchSeq) return; // 더 최근 검색이 있으면 이 응답은 버린다
     isLoadingPlaces = false;
 
-    if (!data.success) {
+    // 14강: fetch는 4xx·5xx에도 거부하지 않으므로 res.ok부터 확인하고, 실패면 서버가 보낸 message를 보여 준다
+    if (!res.ok || !data.success) {
       throw new Error(data.message || '식당 정보를 불러오지 못했습니다.');
     }
 
@@ -1016,7 +1017,7 @@ loadNaverMapSdk(naverClientId);
 
 // 서버 환경변수(NAVER_CLIENT_ID) 확인 및 최신 키 동기화
 fetch('/api/config', { credentials: 'same-origin' })
-  .then((res) => res.json())
+  .then((res) => (res.ok ? res.json() : null))
   .then(async (cfg) => {
     if (cfg && cfg.naverClientId && cfg.naverClientId !== naverClientId) {
       naverClientId = cfg.naverClientId;

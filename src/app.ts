@@ -27,9 +27,10 @@ const PORT = process.env.PORT || 3000;
 app.set('trust proxy', 1);
 
 // 1. 공통 전역 미들웨어 설정
+// 14강: 정적 파일(public의 HTML·JS·CSS·이미지)을 가장 먼저 제공한다. 파일이면 여기서 응답이 끝나 세션 조회 등 뒤 미들웨어를 거치지 않는다
+app.use(express.static('public'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static('public'));
 
 // 2. 세션 스토어 및 express-session 설정
 const PgSession = connectPgSimple(session);
