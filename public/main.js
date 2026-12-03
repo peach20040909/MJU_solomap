@@ -335,7 +335,9 @@ async function loadPlaces(keyword) {
   catalogCount.textContent = '검색 중...';
 
   try {
-    const res = await fetch(`/api/places/search?query=${encodeURIComponent(keyword)}`, { credentials: 'same-origin' });
+    // 14강: GET 요청의 검색 조건은 URLSearchParams로 쿼리 문자열을 만든다(한글·특수문자 인코딩 포함)
+    const params = new URLSearchParams({ query: keyword });
+    const res = await fetch(`/api/places/search?${params}`, { credentials: 'same-origin' });
     const data = await res.json();
     if (seq !== searchSeq) return; // 더 최근 검색이 있으면 이 응답은 버린다
     isLoadingPlaces = false;
