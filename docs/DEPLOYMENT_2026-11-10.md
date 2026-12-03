@@ -4,7 +4,7 @@
 - 프로젝트: mju-solomap / prj_jamlmn71bzib2ux8LG97LYuDacl1
 - 운영 주소: https://mju-solomap.vercel.app
 - 완료 배포: dpl_4FaFwdx39mgTio6oofYFRA792n7L (READY, production 도메인 연결 확인)
-- 배포 고유 주소: https://mju-solomap-5gw7kmriz-a01027010769-8483.vercel.app
+- 배포 고유 주소: https://mju-solomap.vercel.app (배포별 고유 주소는 개인 계정 정보가 들어 있어 생략)
 - Prisma CLI/Client/PrismaPg: 7.10.1. Node: 24.x.
 
 ## 범위

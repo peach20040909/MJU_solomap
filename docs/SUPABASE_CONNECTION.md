@@ -4,7 +4,7 @@
 
 ## 연결
 
-- 프로젝트: SoloMap / `ldjejqvtkjvbpxbgmocz` / 서울 / Free 월 $0.
+- 프로젝트: SoloMap / `<프로젝트 ID>` / 서울 / Free 월 $0.
 - Express → Prisma → Supabase PostgreSQL. 기존 Passport 로그인을 사용한다. Supabase Auth의 사용자 목록이 아닌 `public.User`에 계정이 저장된다.
 - 서버 역할 `solomap_server`가 앱 테이블을 소유한다. 슈퍼유저/BYPASSRLS 권한은 부여하지 않았다. 역할은 마이그레이션을 위한 DB·public 스키마 CREATE 권한을 가진다.
 - `DATABASE_URL`: 서울 Supavisor 트랜잭션 모드 6543, `pgbouncer=true`, 연결 제한 3.

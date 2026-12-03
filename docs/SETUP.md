@@ -1,6 +1,6 @@
 # 별도 SoloMap Supabase 프로젝트 연결
 
-2026-11-09에 서울 리전 Free 플랜의 **SoloMap** 전용 프로젝트(`ldjejqvtkjvbpxbgmocz`)를 생성하고 초기 마이그레이션·식당 125곳 시드를 완료했습니다. 로컬 `.env`의 DB URL·세션 키도 설정했습니다. 기존 `mju-ai-hackathon` 프로젝트는 변경하지 않았습니다. [프로젝트 대시보드](https://supabase.com/dashboard/project/ldjejqvtkjvbpxbgmocz).
+2026-11-09에 서울 리전 Free 플랜의 **SoloMap** 전용 프로젝트(`<프로젝트 ID>`)를 생성하고 초기 마이그레이션·식당 125곳 시드를 완료했습니다. 로컬 `.env`의 DB URL·세션 키도 설정했습니다. 기존 `mju-ai-hackathon` 프로젝트는 변경하지 않았습니다. [프로젝트 대시보드](https://supabase.com/dashboard/project/<프로젝트 ID>).
 
 실제 DB 통합 검증과 Gmail 설정은 [연결 기록](SUPABASE_CONNECTION.md)을 참고합니다. 아래는 새 환경에서 연결할 때의 절차입니다.
 

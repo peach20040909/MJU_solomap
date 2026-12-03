@@ -7,7 +7,7 @@ import puppeteer from 'puppeteer-core';
 import db from '../src/lib/prisma.js';
 
 if (process.env.SOLOMAP_PRODUCTION_TEST !== '1') throw Error('SOLOMAP_PRODUCTION_TEST=1 필요');
-assert.equal(new URL(process.env.DATABASE_URL!).username, 'solomap_server.ldjejqvtkjvbpxbgmocz');
+assert.ok(new URL(process.env.DATABASE_URL!).username.startsWith('solomap_server.'), 'SoloMap 전용 DB 사용자(solomap_server.*)로만 테스트');
 const base = 'https://mju-solomap.vercel.app';
 const suffix = crypto.randomBytes(5).toString('hex');
 const email = `solomap-deploy-${suffix}@mju.ac.kr`;

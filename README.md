@@ -5,7 +5,7 @@
 [서비스 보기](https://mju-solomap.vercel.app/) ·
 [기술 의사결정과 트러블슈팅](TROUBLESHOOTING.md)
 
-![혼밥지도 지도 화면](사진_캡쳐/presentation_after_map_naver.png)
+![혼밥지도 지도 화면](docs/final/shots/04-map.png)
 
 ## 문제와 구현
 

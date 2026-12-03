@@ -7,7 +7,7 @@ import { once } from 'node:events';
 import prisma from '../src/lib/prisma.js';
 
 if (process.env.SOLOMAP_REMOTE_TEST !== '1') throw Error('SOLOMAP_REMOTE_TEST=1 명시 필요');
-assert.equal(new URL(process.env.DATABASE_URL!).username, 'solomap_server.ldjejqvtkjvbpxbgmocz', 'SoloMap 전용 DB만 테스트');
+assert.ok(new URL(process.env.DATABASE_URL!).username.startsWith('solomap_server.'), 'SoloMap 전용 DB 사용자(solomap_server.*)로만 테스트');
 const db = prisma;
 let worker: ChildProcess | undefined;
 let base = '';
