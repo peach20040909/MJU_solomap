@@ -182,14 +182,14 @@
   <tr><th style="width:9%">메서드</th><th style="width:30%">경로</th><th class="c" style="width:8%">로그인</th><th style="width:17%">설명</th><th class="c" style="width:8%">성공</th><th>실패</th></tr>
   <tr><td colspan="6"><b>인증 · 사용자</b> (<code>auth.routes.ts</code> → <code>auth.controller.ts</code>)</td></tr>
   <tr><td>POST</td><td><code>/api/auth/signup</code></td><td class="c">-</td><td>회원가입 + 인증 코드 발송</td><td class="c">201</td><td>400 입력 누락·학교 메일 아님·비밀번호 8자 미만·닉네임 2~12자 아님 / 409 이메일·닉네임 중복</td></tr>
-  <tr><td>POST</td><td><code>/api/auth/login</code></td><td class="c">-</td><td>로그인(세션 발급)</td><td class="c">200</td><td>401 이메일 또는 비밀번호 불일치</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/login</code></td><td class="c">-</td><td>로그인(세션 발급)</td><td class="c">200</td><td>400 이메일·비밀번호 누락<br>401 이메일 또는 비밀번호 불일치</td></tr>
   <tr><td>POST</td><td><code>/api/auth/logout</code></td><td class="c">-</td><td>로그아웃(세션 삭제)</td><td class="c">204</td><td>-</td></tr>
   <tr><td>GET</td><td><code>/api/auth/me</code></td><td class="c">필요</td><td>내 정보 + 레벨</td><td class="c">200</td><td>401</td></tr>
   <tr><td>POST</td><td><code>/api/auth/verify/send</code></td><td class="c">필요</td><td>인증 코드 재발송</td><td class="c">200</td><td>400 이미 인증됨 / 401 / 429 60초 안에 재요청</td></tr>
   <tr><td>POST</td><td><code>/api/auth/verify</code></td><td class="c">필요</td><td>인증 코드 확인</td><td class="c">200</td><td>400 6자리 아님·코드 불일치·만료·5회 초과 / 401</td></tr>
   <tr><td colspan="6"><b>식당 · 체크인</b> (<code>place.routes.ts</code> → <code>place.controller.ts</code>, <code>checkin.controller.ts</code>)</td></tr>
-  <tr><td>GET</td><td><code>/api/places/search?query=</code></td><td class="c">-</td><td>키워드 검색(카카오 + 시드 식당 병합)</td><td class="c">200</td><td>카카오 키가 없거나 실패하면 시드 식당만으로 응답</td></tr>
-  <tr><td>GET</td><td><code>/api/places?query=&amp;soloLevel=&amp;area=</code></td><td class="c">-</td><td>DB 식당 검색·필터</td><td class="c">200</td><td>-</td></tr>
+  <tr><td>GET</td><td><code>/api/places/search?query=</code></td><td class="c">-</td><td>키워드 검색(카카오 + 시드 식당 병합)</td><td class="c">200</td><td>400 같은 검색어 중복<br>카카오 키가 없거나 실패하면 시드 식당만으로 응답</td></tr>
+  <tr><td>GET</td><td><code>/api/places?query=&amp;soloLevel=&amp;area=</code></td><td class="c">-</td><td>DB 식당 검색·필터</td><td class="c">200</td><td>400 같은 검색 조건 중복</td></tr>
   <tr><td>GET</td><td><code>/api/places/:id</code></td><td class="c">-</td><td>식당 상세 + 표시 난이도</td><td class="c">200</td><td>404 없는 식당</td></tr>
   <tr><td>GET</td><td><code>/api/places/:id/reviews</code></td><td class="c">-</td><td>식당 리뷰 목록</td><td class="c">200</td><td>-</td></tr>
   <tr><td>POST</td><td><code>/api/places/:id/checkins</code></td><td class="c">인증</td><td>다녀왔어요(체크인)</td><td class="c">201</td><td>401 / 403 메일 인증 전 / 404 없는 식당 / 409 같은 날 같은 식당</td></tr>
